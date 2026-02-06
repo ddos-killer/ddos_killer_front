@@ -1,0 +1,24 @@
+<div class="dashboard">
+  <h2>DDoS Defense Dashboard</h2>
+
+  <div class="controls">
+    <button (click)="start()" [disabled]="status?.running">Start</button>
+    <button (click)="stop()" [disabled]="!status?.running">Stop</button>
+    <span>Status: {{status?.running ? 'Running' : 'Stopped'}}</span>
+    <span>Blacklist size: {{status?.blacklist_size}}</span>
+  </div>
+
+  <h3>Blocked IPs</h3>
+  <table>
+    <tr>
+      <th>IP</th>
+      <th>Attack</th>
+      <th>Time Remaining</th>
+    </tr>
+    <tr *ngFor="let entry of blacklist">
+      <td>{{entry.ip}}</td>
+      <td>{{entry.attack}}</td>
+      <td>{{remainingTime(entry)}}</td>
+    </tr>
+  </table>
+</div>

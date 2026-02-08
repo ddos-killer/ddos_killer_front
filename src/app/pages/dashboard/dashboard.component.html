@@ -2,23 +2,46 @@
   <h2>DDoS Defense Dashboard</h2>
 
   <div class="controls">
-    <button (click)="start()" [disabled]="status?.running">Start</button>
-    <button (click)="stop()" [disabled]="!status?.running">Stop</button>
-    <span>Status: {{status?.running ? 'Running' : 'Stopped'}}</span>
-    <span>Blacklist size: {{status?.blacklist_size}}</span>
+    <div class="buttons">
+      <button (click)="start()" [disabled]="status?.running">Start</button>
+      <button (click)="stop()" [disabled]="!status?.running" class="stop">
+        Stop
+      </button>
+    </div>
+
+    <span class="status" [ngClass]="status?.running ? 'running' : 'stopped'">
+      {{ status?.running ? "Running" : "Stopped" }}
+    </span>
+
+    <span class="blacklist-count"
+      >Blacklist: <strong>{{ status?.blacklist_size || 0 }}</strong></span
+    >
   </div>
 
   <h3>Blocked IPs</h3>
-  <table>
-    <tr>
-      <th>IP</th>
-      <th>Attack</th>
-      <th>Time Remaining</th>
-    </tr>
-    <tr *ngFor="let entry of blacklist">
-      <td>{{entry.ip}}</td>
-      <td>{{entry.attack}}</td>
-      <td>{{remainingTime(entry)}}</td>
-    </tr>
-  </table>
+
+  <div *ngIf="blacklist?.length; else empty">
+    <table>
+      <thead>
+        <tr>
+          <th>IP</th>
+          <th>Attack</th>
+          <th>Time Remaining</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let entry of blacklist">
+          <td class="ip">{{ entry.ip }}</td>
+          <td>
+            <span class="attack-badge">{{ entry.attack }}</span>
+          </td>
+          <td class="time">{{ remainingTime(entry) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #empty>
+    <p class="empty">Aucune IP bloquée pour le moment.</p>
+  </ng-template>
 </div>
